@@ -1,6 +1,5 @@
 import {
   Links,
-  LiveReload,
   Meta,
   Outlet,
   Scripts,
@@ -24,43 +23,48 @@ export const links: LinksFunction = () => [
   },
 ];
 
-export default function App() {
+export function Layout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" className="dark" suppressHydrationWarning>
       <head>
         <meta charSet="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <Meta />
         <Links />
       </head>
-      <body className="font-inter">
-        <ThemeProvider attribute="class" defaultTheme="dark" enableSystem>
-          <Outlet />
-        </ThemeProvider>
+      <body className="font-inter bg-black text-white">
+        {children}
         <ScrollRestoration />
         <Scripts />
-        <LiveReload />
       </body>
     </html>
   );
 }
 
-export function ErrorBoundary({ error }: { error: any }) {
-  console.error(error);
+export default function App() {
   return (
-    <html lang="en">
-      <head>
-        <title>Oh no!</title>
-        <Meta />
-        <Links />
-      </head>
-      <body>
-        <div className="p-10">
-          <h1>App Error</h1>
-          <pre>{error?.message || "Unknown error"}</pre>
-        </div>
-        <Scripts />
-      </body>
-    </html>
+    <ThemeProvider attribute="class" defaultTheme="dark" enableSystem>
+      <Outlet />
+    </ThemeProvider>
+  );
+}
+
+export function HydrateFallback() {
+  return (
+    <div className="min-h-screen bg-black flex items-center justify-center text-white/70">
+      <p className="text-sm tracking-widest uppercase">Loading...</p>
+    </div>
+  );
+}
+
+export function ErrorBoundary({ error }: { error: unknown }) {
+  console.error(error);
+  const message =
+    error instanceof Error ? error.message : "Unknown error";
+  return (
+    <div className="p-10">
+      <h1>App Error</h1>
+      <pre>{message}</pre>
+    </div>
   );
 }

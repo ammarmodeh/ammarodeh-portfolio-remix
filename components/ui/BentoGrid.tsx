@@ -1,8 +1,6 @@
 import { useState, lazy, Suspense } from "react";
 import { IoCopyOutline } from "react-icons/io5";
 
-import confetti from "@/data/confetti.json";
-
 // Standard React lazy instead of next/dynamic
 const Lottie = lazy(() => import("lottie-react"));
 
@@ -50,6 +48,7 @@ export const BentoGridItem = ({
   spareImg?: string;
 }) => {
   const [copied, setCopied] = useState(false);
+  const [confettiData, setConfettiData] = useState<unknown>(null);
 
   const leftLists = ["ReactJS", "Express", "Typescript"];
   const rightLists = ["Remix", "TailwindCSS", "Prisma", "MongoDB"];
@@ -57,6 +56,9 @@ export const BentoGridItem = ({
   const handleCopy = () => {
     navigator.clipboard.writeText("ammarm.odeh@gmail.com");
     setCopied(true);
+    if (!confettiData) {
+      import("@/data/confetti.json").then((mod) => setConfettiData(mod.default));
+    }
     // Reset after 4 seconds so confetti can replay next time
     setTimeout(() => setCopied(false), 4000);
   };
@@ -156,13 +158,13 @@ export const BentoGridItem = ({
                 }`}
               >
                 <Suspense fallback={<div className="w-[400px] h-[200px]" />}>
-                  {copied && (
+                  {copied && confettiData ? (
                     <Lottie
-                      animationData={confetti}
+                      animationData={confettiData}
                       loop={false}
                       style={{ width: 400, height: 200 }}
                     />
-                  )}
+                  ) : null}
                 </Suspense>
               </div>
 

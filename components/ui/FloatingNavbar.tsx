@@ -5,7 +5,7 @@ import {
   useScroll,
   useMotionValueEvent,
 } from "framer-motion";
-import { Link } from "react-router";
+import { Link } from "@remix-run/react";
 import { cn } from "@/lib/utils";
 
 export const FloatingNav = ({
