@@ -147,7 +147,7 @@ export default function Hero() {
       <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.02)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.02)_1px,transparent_1px)] bg-[size:50px_50px] opacity-40" />
  
       {/* Main Hero Content */}
-      <div className="relative z-10 flex-1 mx-auto w-full px-6 lg:px-12 flex items-center justify-center">
+      <div className="relative z-10 flex-1 mx-auto w-full lg:px-12 flex items-center justify-center">
         <div className="grid lg:grid-cols-[1.2fr,0.8fr] gap-12 lg:gap-20 items-center w-full">
           
           {/* LEFT COLUMN - CONTENT */}
@@ -230,7 +230,7 @@ export default function Hero() {
         {/* Decorative background glow */}
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[300px] bg-cyan-500/10 blur-[120px] rounded-full pointer-events-none" />
 
-        <div className="w-full px-6 lg:px-12 relative z-10">
+        <div className="w-full lg:px-12 relative z-10">
 
           <div className="flex flex-col md:flex-row items-center justify-between mb-12 gap-6">
             <div className="space-y-2 text-center md:text-left">

@@ -17,7 +17,7 @@ const RecentProjects = () => {
   return (
     <>
       <section className="py-24 relative overflow-hidden" id="projects">
-        <div className="w-full px-6 lg:px-12 relative z-10">
+        <div className="w-full lg:px-12 relative z-10">
           {/* Simple Heading */}
           <div className="flex flex-col items-center mb-24 space-y-4">
             <div className="h-1 w-12 bg-white/20 rounded-full" />
