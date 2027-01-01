@@ -1,14 +1,27 @@
 import { FaWordpress, FaElementor } from "react-icons/fa";
+import {
+  SiBrevo,
+  SiHostinger,
+  SiJavascript,
+  SiMysql,
+  SiN8N,
+  SiNextdotjs,
+  SiPrisma,
+  SiTypescript,
+  SiWhatsapp,
+  SiWoo,
+} from "react-icons/si";
 
 export type Project = {
   id: number;
   title: string;
   des: string;
+  highlights?: string[]; // Key features, shown in the project dialog
   img: string; // Main preview image
   compareBefore?: string; // Design / Figma / Old version
   compareAfter?: string; // Final live app screenshot
   iconLists: (string | React.ComponentType<{ className?: string } | any>)[];
-  link: string;
+  link?: string; // Omit when there is no public site
 };
 
 
@@ -83,7 +96,22 @@ export const gridItems = [
   },
 ];
 
-export const projects = [
+export const projects: Project[] = [
+  {
+    id: 5,
+    title: "9 Legends Distro - Wholesale ERP & POS",
+    des: "A full-stack ERP and point-of-sale platform for a wholesale distributor, covering purchasing, inventory, sales orders, invoicing and customer balances. Built with Next.js, TypeScript, Prisma and MySQL, and deployed on Hostinger (sign-in required).",
+    highlights: [
+      "Customer ordering portal with a product catalog, order tracking, invoices and account statements",
+      "Invoice revisions, returns, credits and refunds that update stock and customer balances automatically",
+      "Financial, sales and inventory reports",
+      "Role-based permissions, audit logs, English/Arabic PDF invoices and daily backups",
+      "Defined the requirements, and reviewed and tested the output of Claude, an AI coding agent used to speed up development",
+    ],
+    img: "/9-legends-main.webp",
+    iconLists: [SiNextdotjs, SiTypescript, SiPrisma, SiMysql, SiHostinger],
+    link: "https://9legendsdistro.com/",
+  },
   {
     id: 1,
     title: "Intercultural Network - Travelers Community",
@@ -147,6 +175,21 @@ export const projects = [
     link: "https://byebyeetiquette.onrender.com",
   },
   {
+    id: 6,
+    title: "GloryP - Bilingual Perfume Catalog",
+    des: "A bilingual (English/Arabic) perfume catalog that lets customers browse and order through WhatsApp. Built with WordPress, WooCommerce and Elementor, with a responsive luxury design.",
+    highlights: [
+      "Product filters, customer reviews and a wishlist",
+      "Custom WordPress plugin for special offers",
+      "Client-editable Elementor widgets",
+      "Site setup automated with WP-CLI",
+      "Prompted Claude Code, an AI coding agent used to speed up development, and reviewed and tested its output",
+    ],
+    img: "/gloryp-main.webp",
+    iconLists: [FaWordpress, FaElementor, SiWoo, SiWhatsapp],
+    link: "https://gloryperfume.store/ar/",
+  },
+  {
     id: 4,
     title: "Perfume E-commerce Website (WordPress & Elementor)",
     des: "Developed and customized an e-commerce website for perfume retail using WordPress and Elementor, supporting both online sales and in-store operations. Designed responsive, user-friendly pages and optimized UI/UX to enhance customer browsing and purchase experience. Configured product catalog, checkout flow, and order management using WooCommerce. Enabled store management features including inventory updates, order tracking, and content management. Optimized website performance and usability for real-world customers.",
@@ -158,6 +201,19 @@ export const projects = [
 
 
     link: "https://rplka.com/",
+  },
+  {
+    id: 7,
+    title: "Patient Tint Exemption Reminders - n8n Automation",
+    des: "An n8n automation that retrieves, filters and processes patient tint exemption data, then emails renewal reminders automatically. It connects the VerifyMC API, custom JavaScript, n8n Data Tables and Brevo in one workflow.",
+    highlights: [
+      "VerifyMC API integration with dynamic pagination that fetches 5,500+ patient records",
+      "Custom JavaScript that parses nested API responses and maps patient fields",
+      "Record storage in n8n Data Tables",
+      "Brevo email workflow for automated renewal reminders",
+    ],
+    img: "/n8n-reminder-main.svg",
+    iconLists: [SiN8N, SiJavascript, SiBrevo],
   },
 ];
 

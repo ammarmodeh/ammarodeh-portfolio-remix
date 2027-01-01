@@ -3,6 +3,7 @@ import {
   Sparkles,
 } from "lucide-react";
 import { motion } from "motion/react";
+import { projects } from "@/data";
 
 
 import { FaAws } from "react-icons/fa";
@@ -211,7 +212,7 @@ export default function Hero() {
             <div className="grid grid-cols-2 gap-4">
               {[
                 { val: "3+", label: "Years Exp" },
-                { val: "3", label: "Projects" },
+                { val: projects.length, label: "Projects" },
               ].map((stat, i) => (
                 <div key={i} className="p-6 border border-white/5 bg-white/[0.02] rounded-2xl text-center">
                   <div className="text-3xl font-bold text-white mb-1">{stat.val}</div>

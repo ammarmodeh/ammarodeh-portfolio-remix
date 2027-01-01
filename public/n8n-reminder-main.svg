@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" font-family="system-ui, 'Segoe UI', sans-serif">
+  <defs>
+    <pattern id="dots" width="32" height="32" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.5" fill="#fff" fill-opacity=".1"/></pattern>
+    <radialGradient id="glow"><stop stop-color="#CBACF9" stop-opacity=".22"/><stop offset="1" stop-color="#CBACF9" stop-opacity="0"/></radialGradient>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10z" fill="#CBACF9"/></marker>
+  </defs>
+  <rect width="1600" height="900" fill="#09090b"/>
+  <rect width="1600" height="900" fill="url(#dots)"/>
+  <ellipse cx="800" cy="450" rx="700" ry="450" fill="url(#glow)"/>
+  <g fill="none" stroke="#CBACF9" stroke-width="3" marker-end="url(#arrow)">
+    <path d="M780 300H816"/>
+    <path d="M975 390C975 470 625 430 625 504"/>
+    <path d="M780 600H816"/>
+  </g>
+  <g fill="#131318" stroke="#fff" stroke-opacity=".18" stroke-width="2">
+    <rect x="470" y="210" width="310" height="180" rx="24"/><rect x="820" y="210" width="310" height="180" rx="24"/>
+    <rect x="470" y="510" width="310" height="180" rx="24"/><rect x="820" y="510" width="310" height="180" rx="24"/>
+  </g>
+  <g fill="#CBACF9" font-size="20" font-weight="700" letter-spacing="2">
+    <text x="498" y="260">FETCH</text><text x="848" y="260">PROCESS</text><text x="498" y="560">STORE</text><text x="848" y="560">NOTIFY</text>
+  </g>
+  <g fill="#fff" font-size="32" font-weight="700">
+    <text x="498" y="308">VerifyMC API</text><text x="848" y="308">JavaScript</text><text x="498" y="608">n8n Data Tables</text><text x="848" y="608">Brevo email</text>
+  </g>
+  <g fill="#94a3b8" font-size="22">
+    <text x="498" y="350">5,500+ paged records</text><text x="848" y="350">Parse and map fields</text><text x="498" y="650">Patient records</text><text x="848" y="650">Renewal reminders</text>
+  </g>
+</svg>

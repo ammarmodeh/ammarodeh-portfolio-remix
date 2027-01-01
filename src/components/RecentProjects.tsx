@@ -132,7 +132,7 @@ const RecentProjects = () => {
                     <img
                       src={selectedProject.img}
                       alt={selectedProject.title}
-                      className="w-full h-full object-cover object-top grayscale hover:grayscale-0 transition-all duration-700"
+                      className="absolute inset-0 w-full h-full object-cover object-top grayscale hover:grayscale-0 transition-all duration-700"
                     />
                   )}
                 </div>
@@ -150,6 +150,19 @@ const RecentProjects = () => {
                       <p className="text-slate-400 text-base md:text-lg leading-relaxed font-medium">
                         {selectedProject.des}
                       </p>
+ 
+                      {selectedProject.highlights && (
+                        <div className="space-y-6">
+                          <h3 className="text-[10px] font-bold text-white uppercase tracking-[0.3em]">
+                            Key Features
+                          </h3>
+                          <ul className="space-y-3 list-disc pl-5 marker:text-white/30 text-slate-400 text-sm md:text-base leading-relaxed font-medium">
+                            {selectedProject.highlights.map((highlight) => (
+                              <li key={highlight}>{highlight}</li>
+                            ))}
+                          </ul>
+                        </div>
+                      )}
  
                       <div className="space-y-6">
                         <h3 className="text-[10px] font-bold text-white uppercase tracking-[0.3em]">
@@ -171,6 +184,7 @@ const RecentProjects = () => {
                         </div>
                       </div>
  
+                      {selectedProject.link && (
                       <div className="pt-8">
                         <a
                           href={selectedProject.link}
@@ -182,6 +196,7 @@ const RecentProjects = () => {
                           <ExternalLink className="w-4 h-4" />
                         </a>
                       </div>
+                      )}
                    </div>
                 </div>
               </div>
