@@ -1,7 +1,12 @@
-import React from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import React, { lazy, Suspense } from "react";
+import { AnimatePresence, motion } from "motion/react";
 
-import { CanvasRevealEffect } from "./ui/CanvasRevealEffect";
+// Pulls in three.js, so only load it when a card is first hovered.
+const CanvasRevealEffect = lazy(() =>
+  import("./ui/CanvasRevealEffect").then((m) => ({
+    default: m.CanvasRevealEffect,
+  }))
+);
 
 const Approach = () => {
   return (
@@ -108,7 +113,7 @@ const Card = ({
             animate={{ opacity: 1 }}
             className="h-full w-full absolute inset-0"
           >
-            {children}
+            <Suspense fallback={null}>{children}</Suspense>
           </motion.div>
         )}
       </AnimatePresence>

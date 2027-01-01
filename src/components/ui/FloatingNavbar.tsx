@@ -4,8 +4,8 @@ import {
   AnimatePresence,
   useScroll,
   useMotionValueEvent,
-} from "framer-motion";
-import { Link } from "@remix-run/react";
+} from "motion/react";
+import { Link } from "react-router";
 import { cn } from "@/lib/utils";
 
 export const FloatingNav = ({
@@ -15,7 +15,7 @@ export const FloatingNav = ({
   navItems: {
     name: string;
     link: string;
-    icon?: JSX.Element;
+    icon?: React.JSX.Element;
   }[];
   className?: string;
 }) => {

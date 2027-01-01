@@ -1,13 +1,8 @@
 import React from "react";
 import {
-  ArrowRight,
-  Mail,
-  Github,
-  Linkedin,
-  Code2,
   Sparkles,
 } from "lucide-react";
-import { motion } from "framer-motion";
+import { motion } from "motion/react";
 
 
 import { FaAws } from "react-icons/fa";
@@ -33,7 +28,6 @@ import {
   SiGit,
   SiGithub,
   SiExpo,
-  SiRemix,
   SiGraphql,
   SiPostman,
   SiMui

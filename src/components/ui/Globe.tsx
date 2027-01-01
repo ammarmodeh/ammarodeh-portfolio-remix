@@ -1,12 +1,12 @@
 import { useEffect, useRef, useState } from "react";
 import { Color, Scene, Fog, PerspectiveCamera, Vector3 } from "three";
-import { useThree, Object3DNode, Canvas, extend } from "@react-three/fiber";
+import { useThree, type ThreeElement, Canvas, extend } from "@react-three/fiber";
 import { OrbitControls } from "@react-three/drei";
 import countries from "@/data/globe.json";
 
 declare module "@react-three/fiber" {
   interface ThreeElements {
-    threeGlobe: Object3DNode<any, any>;
+    threeGlobe: ThreeElement<any>;
   }
 }
 
@@ -197,13 +197,6 @@ export function Globe({ globeConfig, data }: WorldProps) {
       .arcDashInitialGap((e: any) => (e as { order: number }).order * 1)
       .arcDashGap(15)
       .arcDashAnimateTime((e: any) => defaultProps.arcTime);
-
-    globeRef.current
-      .pointsData(data)
-      .pointColor((e: any) => (e as { color: string }).color)
-      .pointsMerge(true)
-      .pointAltitude(0.0)
-      .pointRadius(2);
 
     globeRef.current
       .ringsData([])

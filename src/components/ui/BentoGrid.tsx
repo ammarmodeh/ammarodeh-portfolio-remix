@@ -1,8 +1,10 @@
 import { useState, lazy, Suspense } from "react";
 import { IoCopyOutline } from "react-icons/io5";
 
-// Standard React lazy instead of next/dynamic
-const Lottie = lazy(() => import("lottie-react"));
+// Only needed for the confetti after copying the email address.
+const Lottie = lazy(() =>
+  import("lottie-react").then((m) => ({ default: m.LottieLight }))
+);
 
 import { cn } from "@/lib/utils";
 import { BackgroundGradientAnimation } from "./GradientBg";
@@ -48,7 +50,7 @@ export const BentoGridItem = ({
   spareImg?: string;
 }) => {
   const [copied, setCopied] = useState(false);
-  const [confettiData, setConfettiData] = useState<unknown>(null);
+  const [confettiData, setConfettiData] = useState<object | null>(null);
 
   const leftLists = ["ReactJS", "Express", "Typescript"];
   const rightLists = ["Remix", "TailwindCSS", "Prisma", "MongoDB"];
@@ -151,7 +153,7 @@ export const BentoGridItem = ({
 
           {id === 6 && (
             <div className="mt-5 relative">
-              {/* Confetti Animation - Only renders on client */}
+              {/* Confetti Animation */}
               <div
                 className={`absolute -bottom-5 right-0 transition-opacity duration-500 ${
                   copied ? "opacity-100" : "opacity-0 pointer-events-none"
@@ -160,7 +162,7 @@ export const BentoGridItem = ({
                 <Suspense fallback={<div className="w-[400px] h-[200px]" />}>
                   {copied && confettiData ? (
                     <Lottie
-                      animationData={confettiData}
+                      src={confettiData}
                       loop={false}
                       style={{ width: 400, height: 200 }}
                     />

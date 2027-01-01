@@ -1,16 +1,9 @@
-import type { MetaFunction } from "@remix-run/node";
 import Hero from "@/components/Hero";
 import Grid from "@/components/Grid";
 import Footer from "@/components/Footer";
 import Approach from "@/components/Approach";
 import RecentProjects from "@/components/RecentProjects";
 
-export const meta: MetaFunction = () => {
-  return [
-    { title: "Ammar's Portfolio" },
-    { name: "description", content: "A modern developer portfolio showcase" },
-  ];
-};
 
 export default function Home() {
   return (

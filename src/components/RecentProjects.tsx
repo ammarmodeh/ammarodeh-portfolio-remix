@@ -1,9 +1,13 @@
 import { projects } from "@/data";
-import { ArrowRight, X, ExternalLink, Code } from "lucide-react";
-import { motion, AnimatePresence } from "framer-motion";
-import { useState } from "react";
+import { X, ExternalLink } from "lucide-react";
+import { motion, AnimatePresence } from "motion/react";
+import { lazy, Suspense, useState } from "react";
 import { CardBody, CardContainer, CardItem } from "./ui/3d-card";
-import { Compare } from "./ui/compare";
+
+// Pulls in the particle engine, so only load it when a project is opened.
+const Compare = lazy(() =>
+  import("./ui/compare").then((m) => ({ default: m.Compare }))
+);
 
 const RecentProjects = () => {
   const [selectedProject, setSelectedProject] = useState<
@@ -113,15 +117,17 @@ const RecentProjects = () => {
                 {/* Media Section - Left Side */}
                 <div className="relative w-full lg:w-1/2 min-h-[300px] md:min-h-[400px] lg:min-h-[600px] bg-zinc-900 flex-shrink-0">
                   {selectedProject.compareBefore ? (
-                    <Compare
-                      firstImage={selectedProject.compareBefore}
-                      secondImage={selectedProject.compareAfter || selectedProject.img}
-                      firstImageClassName="object-cover object-top w-full h-full"
-                      secondImageClassname="object-cover object-top w-full h-full"
-                      className="h-full w-full"
-                      slideMode="hover"
-                      showHandlebar={true}
-                    />
+                    <Suspense fallback={null}>
+                      <Compare
+                        firstImage={selectedProject.compareBefore}
+                        secondImage={selectedProject.compareAfter || selectedProject.img}
+                        firstImageClassName="object-cover object-top w-full h-full"
+                        secondImageClassname="object-cover object-top w-full h-full"
+                        className="h-full w-full"
+                        slideMode="hover"
+                        showHandlebar={true}
+                      />
+                    </Suspense>
                   ) : (
                     <img
                       src={selectedProject.img}

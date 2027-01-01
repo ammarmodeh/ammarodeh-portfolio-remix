@@ -1,43 +1,33 @@
-# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
-
-# dependencies
+# Dependencies
 /node_modules
-/.pnp
-.pnp.js
-.yarn/install-state.gz
 
-# testing
-/coverage
-
-# next.js
-/.next/
-/out/
-
-# production
+# Build output
+/dist
 /build
 
-# misc
-.DS_Store
-*.pem
-
-# debug
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-
-# local env files
-.env*.local
+# Environment files and credentials (only .env.example is committed)
 .env
+.env.*
+!.env.example
+*.pem
+*.key
 
-# typescript
+# Logs
+*.log
+
+# Caches
 *.tsbuildinfo
-next-env.d.ts
+.eslintcache
 
-# Sentry Config File
-.sentryclirc
+# Tests
+/coverage
 
-# Sentry Config File
-.env.sentry-build-plugin
+# OS and editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/settings.json
 
-# package-lock.json
-package-lock.json
+# Hostinger manual-upload archive
+/*.zip

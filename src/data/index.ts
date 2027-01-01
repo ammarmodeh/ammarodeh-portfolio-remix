@@ -88,9 +88,9 @@ export const projects = [
     id: 1,
     title: "Intercultural Network - Travelers Community",
     des: "A full-stack MERN social media platform designed to connect users across cultures through content sharing and community engagement. Built with React, Node.js, Express, MongoDB, Redux, Material-UI, and TailwindCSS. Deployed on AWS EC2 with S3 for asset storage. Includes an Admin Dashboard for user management and analytics, a secure role-based Membership Gateway for content access control, and an advanced User Analytics Dashboard.",
-    img: "/sma-main-2.png",
+    img: "/sma-main-2.webp",
     compareBefore: "/sma-before-2.png", // Figma / Design
-    compareAfter: "/sma-after-2.png",
+    compareAfter: "/sma-after-2.webp",
     iconLists: [
       "/re.svg",
       "/nodejs.svg",
@@ -131,9 +131,9 @@ export const projects = [
     id: 3,
     title: "Bye Bye Etiquette - Food Truck Order Manager",
     des: "A full-stack web application for managing food truck operations, focused on creating, tracking, and fulfilling customer orders in real-time. Designed for food trucks based in Florida, USA, it features a cash-on-delivery system, interactive Google Maps integration for location tracking, live order updates via WebSockets, order history and analytics with interactive charts (Recharts & Chart.js), Excel export capabilities, and secure user authentication (Note: Account creation requires a US mobile number for verification, so it only works in the United States). Built with React 19, Redux Toolkit, TailwindCSS, Framer Motion for smooth animations, Firebase for additional services, and a robust Node.js/Express backend with MongoDB and Socket.io for real-time communication. Deployed on Render for scalable hosting.",
-    img: "/bbe-main-2.png",
+    img: "/bbe-main-2.webp",
     compareBefore: "/bbe-before-2.png", // Figma / Design
-    compareAfter: "/bbe-after-2.png",
+    compareAfter: "/bbe-after-2.webp",
     iconLists: [
       "/re.svg",
       "/tail.svg",
@@ -150,7 +150,7 @@ export const projects = [
     id: 4,
     title: "Perfume E-commerce Website (WordPress & Elementor)",
     des: "Developed and customized an e-commerce website for perfume retail using WordPress and Elementor, supporting both online sales and in-store operations. Designed responsive, user-friendly pages and optimized UI/UX to enhance customer browsing and purchase experience. Configured product catalog, checkout flow, and order management using WooCommerce. Enabled store management features including inventory updates, order tracking, and content management. Optimized website performance and usability for real-world customers.",
-    img: "/rplka-main.png",
+    img: "/rplka-main.webp",
     iconLists: [
       FaWordpress,
       FaElementor,

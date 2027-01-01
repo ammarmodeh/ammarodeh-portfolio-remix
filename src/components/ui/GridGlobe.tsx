@@ -1,10 +1,13 @@
-import React, { lazy, Suspense } from "react";
-import { ClientOnly } from "./ClientOnly";
+import { lazy, Suspense, useRef } from "react";
+import { useInView } from "motion/react";
 
-// Standard React lazy instead of next/dynamic
+// Pulls in three.js, so only load it once the globe is about to scroll into view.
 const World = lazy(() => import("./Globe").then((m) => ({ default: m.World })));
 
 const GridGlobe = () => {
+  const ref = useRef<HTMLDivElement>(null);
+  const isNearby = useInView(ref, { once: true, margin: "200px 0px" });
+
   const globeConfig = {
     pointSize: 4,
     globeColor: "#062056",
@@ -395,12 +398,12 @@ const GridGlobe = () => {
     <div className="flex items-center justify-center absolute -left-5 top-36 md:top-40 w-full h-full">
       <div className="max-w-7xl mx-auto w-full relative overflow-hidden h-96 px-4">
         <div className="absolute w-full bottom-0 inset-x-0 h-40 bg-gradient-to-b pointer-events-none select-none from-transparent dark:to-black to-white z-40" />
-        <div className="absolute w-full h-72 md:h-full z-10">
-          <ClientOnly fallback={<div className="h-full w-full" />}>
-            <Suspense fallback={<div className="h-full w-full" />}>
+        <div ref={ref} className="absolute w-full h-72 md:h-full z-10">
+          {isNearby && (
+            <Suspense fallback={null}>
               <World data={sampleArcs} globeConfig={globeConfig} />
             </Suspense>
-          </ClientOnly>
+          )}
         </div>
       </div>
     </div>
